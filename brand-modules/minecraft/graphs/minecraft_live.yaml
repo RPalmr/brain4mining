@@ -1,0 +1,23 @@
+graph_name: minecraft_live
+metadata:
+  description: Live simulated activation features to Minecraft controls on macOS
+nodes:
+  - name: minecraft_decoder
+    nickname: minecraft_decoder
+    module: ../brand-modules/minecraft
+    parameters:
+      input_stream: minecraft_features
+      output_stream: minecraft_actions
+      on_threshold: 0.7
+      off_threshold: 0.45
+      max_age_ms: 500
+      log: INFO
+  - name: minecraft_adapter
+    nickname: minecraft_adapter
+    module: ../brand-modules/minecraft
+    parameters:
+      input_stream: minecraft_actions
+      timeout_ms: 350
+      max_age_ms: 500
+      dry_run: false
+      log: INFO
