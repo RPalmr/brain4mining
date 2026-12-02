@@ -1,0 +1,27 @@
+graph_name: minecraft_smooth
+metadata:
+  description: Smooth held Minecraft controls from synthetic or recorded EEG features
+nodes:
+  - name: minecraft_decoder
+    nickname: minecraft_decoder
+    module: ../brand-modules/minecraft
+    parameters:
+      input_stream: minecraft_features
+      output_stream: minecraft_actions
+      debug_stream: minecraft_decode_debug
+      on_threshold: 0.7
+      off_threshold: 0.45
+      smoothing_alpha: 0.4
+      max_age_ms: 500
+      log: INFO
+  - name: minecraft_smooth_adapter
+    nickname: minecraft_smooth_adapter
+    module: ../brand-modules/minecraft
+    parameters:
+      input_stream: minecraft_actions
+      api_url: http://127.0.0.1:18080
+      client_id: bci-move
+      timeout_ms: 350
+      max_age_ms: 500
+      turn_rate_deg_s: 45
+      log: INFO
