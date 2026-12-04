@@ -1,0 +1,4 @@
+mne>=1.13,<2
+scikit-learn>=1.9,<2
+redis>=5,<9
+joblib>=1,<2
