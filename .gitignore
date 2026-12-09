@@ -2,3 +2,4 @@
 .venv/
 .craftless/
 Data/
+/.qwen/settings.local.json
